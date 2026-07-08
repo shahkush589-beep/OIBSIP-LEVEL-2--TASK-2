@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikola Tesla - Cosmic Energy Console</title>
+  <!-- Google Fonts for futuristic, technical typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Hero Header Section with Canvas Animation -->
+  <section class="hero-section">
+    <canvas id="lightning-canvas"></canvas>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="system-badge"><i data-lucide="sparkles"></i> HIGH VOLTAGE SYSTEM</div>
+      <h1>Nikola Tesla</h1>
+      <p class="dates">1856 <span class="divider"></span> 1943</p>
+      <p class="tagline">The Architect of Modern Electricity & Wireless Energy</p>
+      <blockquote class="hero-quote">
+        <p>"The present is theirs; the future, for which I really worked, is mine."</p>
+      </blockquote>
+      <div class="scroll-prompt">
+        <span>Click anywhere to discharge energy</span>
+        <i data-lucide="zap" class="pulse-icon"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Overview Container -->
+  <main class="console-dashboard">
+    
+    <!-- Introduction Panel & Portrait -->
+    <div class="grid-layout cols-2">
+      <section class="console-panel card-intro">
+        <div class="panel-header">
+          <i data-lucide="info"></i>
+          <h2>Biography Overview</h2>
+        </div>
+        <p>
+          Nikola Tesla was a visionary Serbian-American inventor, electrical engineer, and futurist. 
+          Renowned for his breakthrough developments in electricity, Tesla pioneered Alternating Current (AC) systems, 
+          which power our homes, grids, and factories today. He worked to establish wireless power 
+          distribution long before modern radios or smartphones were ever conceived.
+        </p>
+        <div class="meta-row">
+          <div class="meta-badge"><i data-lucide="calendar"></i> July 10, 1856</div>
+          <div class="meta-badge"><i data-lucide="zap"></i> Smiljan, Croatia</div>
+        </div>
+      </section>
+
+      <!-- Biography Details (Early Life & AC Conflict) -->
+      <section class="console-panel card-portrait">
+        <div class="portrait-container">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/d4/N.Tesla.JPG"
+            alt="Portrait of Nikola Tesla"
+            class="portrait-img"
+          >
+          <div class="portrait-caption">
+            <span>Nikola Tesla, circa 1890</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Interactive AC vs DC Physics Simulator Widget -->
+    <section class="console-panel simulator-panel">
+      <div class="panel-header">
+        <div class="header-left">
+          <i data-lucide="activity"></i>
+          <h2>Interactive Physics Simulator: AC vs DC</h2>
+        </div>
+        <div class="controls-toggle">
+          <button id="btn-ac" class="active">AC Mode</button>
+          <button id="btn-dc">DC Mode</button>
+        </div>
+      </div>
+      
+      <p class="simulator-desc">
+        Tesla championed <strong>Alternating Current (AC)</strong>, where electricity changes direction periodically, enabling efficient long-distance transmission. 
+        His rival Edison promoted <strong>Direct Current (DC)</strong>, which travels in a single direction but decays quickly. Use the simulator below to modify settings and observe the electron flow.
+      </p>
+
+      <div class="simulator-layout">
+        <!-- Visual graph canvas -->
+        <div class="canvas-container">
+          <div class="canvas-label" id="current-type-label">Alternating Current (AC)</div>
+          <canvas id="wave-canvas"></canvas>
+        </div>
+        
+        <!-- Controls & Output -->
+        <div class="simulator-controls">
+          <div class="control-group">
+            <label for="slider-volt">Voltage (Intensity)</label>
+            <input type="range" id="slider-volt" min="0" max="240" value="120">
+            <span class="value-readout" id="volt-val">120 V</span>
+          </div>
+          
+          <div class="control-group">
+            <label for="slider-freq">Frequency (AC oscillation)</label>
+            <input type="range" id="slider-freq" min="1" max="120" value="60">
+            <span class="value-readout" id="freq-val">60 Hz</span>
+          </div>
+
+          <!-- Virtual Bulb Demonstration -->
+          <div class="bulb-display">
+            <div class="bulb-socket">
+              <!-- Inline SVG Bulb representing output -->
+              <svg viewBox="0 0 100 100" class="bulb-svg">
+                <circle cx="50" cy="40" r="25" class="bulb-glass" />
+                <path d="M40,65 L60,65 L55,75 L45,75 Z" class="bulb-base" />
+                <path d="M40,35 Q50,45 60,35" class="bulb-filament" />
+                <circle cx="50" cy="40" r="40" id="bulb-glow" class="bulb-glow" />
+              </svg>
+            </div>
+            <div class="bulb-label">SIMULATED ENERGY LOAD</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inventions Detail Section (Grid) -->
+    <section class="console-panel">
+      <div class="panel-header">
+        <i data-lucide="award"></i>
+        <h2>Major Inventions & Historical Patents</h2>
+      </div>
+      <div class="inventions-grid">
+        <div class="invention-card">
+          <div class="card-icon"><i data-lucide="zap"></i></div>
+          <h3>Alternating Current System</h3>
+          <p>
+            Developed polyphase motors, dynamos, and transformers that made global electric grids viable. 
+            Demonstrated famously at the 1893 Chicago World's Fair.
+          </p>
+        </div>
+        <div class="invention-card">
+          <div class="card-icon"><i data-lucide="activity"></i></div>
+          <h3>The Tesla Coil</h3>
+          <p>
+            An electrical resonant transformer circuit used to produce high-voltage, low-current, high-frequency alternating-current electricity.
+          </p>
+        </div>
+        <div class="invention-card">
+          <div class="card-icon"><i data-lucide="lightbulb"></i></div>
+          <h3>Induction Motor</h3>
+          <p>
+            An AC motor where the electric current in the rotor needed to produce torque is obtained by electromagnetic induction, eliminating brushes.
+          </p>
+        </div>
+        <div class="invention-card">
+          <div class="card-icon"><i data-lucide="sparkles"></i></div>
+          <h3>Wireless Power Systems</h3>
+          <p>
+            Tesla envisioned massive transmitters like Wardenclyffe Tower that could distribute free electricity and information worldwide wirelessly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historical Timeline Panel -->
+    <section class="console-panel">
+      <div class="panel-header">
+        <i data-lucide="calendar"></i>
+        <h2>Chronological Timeline</h2>
+      </div>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <ul class="console-timeline">
+          <li>
+            <span class="timeline-year">1856</span>
+            <div class="timeline-content">
+              <h4>Born in Smiljan</h4>
+              <p>Studied engineering and physics in Europe, developing a sharp understanding of mathematics and mechanical models.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-year">1884</span>
+            <div class="timeline-content">
+              <h4>Arrived in New York City</h4>
+              <p>Migrated to the United States with a letter of recommendation to work alongside Thomas Alva Edison at Edison Machine Works.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-year">1887</span>
+            <div class="timeline-content">
+              <h4>Developed AC Polyphase System</h4>
+              <p>Invented the induction motor and related AC patents, leading to a partnership with entrepreneur George Westinghouse.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-year">1891</span>
+            <div class="timeline-content">
+              <h4>Invented the Tesla Coil</h4>
+              <p>Patented high-frequency resonance transformers, laying foundations for radio communications and electrical discharges.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-year">1893</span>
+            <div class="timeline-content">
+              <h4>World's Columbian Exposition</h4>
+              <p>AC power is selected to light up the massive Chicago World's Fair, securing victory over Edison's direct current system.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-year">1895</span>
+            <div class="timeline-content">
+              <h4>Niagara Falls Hydroelectric Station</h4>
+              <p>Built the world's first massive alternating current power plant at Niagara, proving transmission capability across major cities.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-year">1943</span>
+            <div class="timeline-content">
+              <h4>Died in New York City</h4>
+              <p>Passed away at age 86 in the Hotel New Yorker, leaving behind hundreds of patents and drafts of futuristic technology.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Terminal Footer -->
+  <footer class="console-footer">
+    <div class="footer-wrapper">
+      <p>COSMIC ENERGY MONITOR SYSTEM v1.0.0 // STATUS: ONLINE</p>
+      <div class="footer-links">
+        <a href="https://en.wikipedia.org/wiki/Nikola_Tesla" target="_blank" class="footer-btn">
+          <span>READ COMPLETE BIOGRAPHY</span>
+          <i data-lucide="external-link"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
